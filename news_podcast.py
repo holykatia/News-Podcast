@@ -126,9 +126,8 @@ def human_date(d: datetime) -> str:
 def build_script(title: str, posts, now_local: datetime) -> str:
     parts = [f"Новини каналу «{title}». {human_date(now_local)}. "
              f"Нових повідомлень: {len(posts)}."]
-    for _, dt, text in posts:
-        when = dt.astimezone(TZ).strftime("%H:%M") if dt else ""
-        parts.append(f"Повідомлення о {when}.\n{text}" if when else text)
+    for _, _dt, text in posts:
+        parts.append(text)  # лише сама новина, без часу публікації
     parts.append("Це всі нові повідомлення. Гарного дня!")
     return "\n\n".join(parts)
 
